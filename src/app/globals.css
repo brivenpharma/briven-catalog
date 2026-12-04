@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@source "../../node_modules/briven-ui";
 
 :root {
   --background: #FAFBF9;

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
-import { AppShell } from "briven-ui";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -50,6 +49,10 @@ export const metadata: Metadata = {
   },
 };
 
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/CartDrawer";
+import CapacitorAppHandler from "@/components/CapacitorAppHandler";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -65,7 +68,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${outfit.variable} ${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <AppShell>{children}</AppShell>
+        <CartProvider>
+          <CapacitorAppHandler />
+          {children}
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

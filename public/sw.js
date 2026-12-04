@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith(".json")) return;
+  if (url.pathname === "/app-status.json") return;
 
   // Navigation requests: network first, fallback to cache
   if (request.mode === "navigate") {

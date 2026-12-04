@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+android/
+assets/
+release/
+scratch/
+raw_labels/
+branding_assets/
+HANDOFF.md
+split-repos/
+*.apk
+*.aab
+*.jks
+*.keystore
