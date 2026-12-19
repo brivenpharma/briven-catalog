@@ -1,4 +1,4 @@
-const CACHE_NAME = "briven-catalog-v10";
+const CACHE_NAME = "briven-catalog-v11";
 const PRECACHE_URLS = [
   "/",
   "/categories/",

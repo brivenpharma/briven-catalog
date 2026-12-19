@@ -51,6 +51,227 @@ function getWhatsAppLink(product: Product) {
   return `https://wa.me/919493504671?text=${encodeURIComponent(message)}`;
 }
 
+interface ProductTheme {
+  primary: string;
+  secondary: string;
+  tint: string;
+  motif: "wave" | "rings" | "chevron" | "ribbon";
+  baseName: string;
+  suffix: string;
+}
+
+const PRODUCT_THEMES: Record<string, ProductTheme> = {
+  "naprovin-d": {
+    primary: "#5da31e",
+    secondary: "#1d5ba6",
+    tint: "#f3faea",
+    motif: "wave",
+    baseName: "Naprovin-",
+    suffix: "D",
+  },
+  "etolap-400": {
+    primary: "#ea580c",
+    secondary: "#374151",
+    tint: "#fff5ee",
+    motif: "wave",
+    baseName: "Etolap-",
+    suffix: "400",
+  },
+  "ecidom-40": {
+    primary: "#439ca3",
+    secondary: "#9bb73d",
+    tint: "#eef9f9",
+    motif: "rings",
+    baseName: "Ecidom",
+    suffix: "40",
+  },
+  "ecidom-d-fast": {
+    primary: "#004a99",
+    secondary: "#f36f21",
+    tint: "#eef5fc",
+    motif: "ribbon",
+    baseName: "Ecidom-",
+    suffix: "D Fast",
+  },
+  "brivrab-isr": {
+    primary: "#0d2f81",
+    secondary: "#00a69c",
+    tint: "#edf3fb",
+    motif: "chevron",
+    baseName: "Brivrab-",
+    suffix: "ISR",
+  },
+  "brivacef-500": {
+    primary: "#1a4e9b",
+    secondary: "#8c2d8f",
+    tint: "#f3f1fa",
+    motif: "wave",
+    baseName: "Brivacef",
+    suffix: "500",
+  },
+  "preganex-m": {
+    primary: "#0066b3",
+    secondary: "#6db33f",
+    tint: "#edf6fc",
+    motif: "wave",
+    baseName: "Preganex",
+    suffix: "M",
+  },
+  "pregacare-nt": {
+    primary: "#5c433a",
+    secondary: "#e69a1d",
+    tint: "#f9f4ef",
+    motif: "chevron",
+    baseName: "Pregacare",
+    suffix: "NT",
+  },
+  "brivamag-qc": {
+    primary: "#1f8a7c",
+    secondary: "#ef7c4d",
+    tint: "#edf7f5",
+    motif: "ribbon",
+    baseName: "Brivamag-",
+    suffix: "QC",
+  },
+  "be-nutri": {
+    primary: "#0080cc",
+    secondary: "#00337c",
+    tint: "#edf6fc",
+    motif: "wave",
+    baseName: "Be-",
+    suffix: "Nutri",
+  },
+};
+
+function getProductTheme(product: Product): ProductTheme {
+  return (
+    PRODUCT_THEMES[product.slug.toLowerCase()] ?? {
+      primary: "#0d3b20",
+      secondary: "#0f766e",
+      tint: "#f2f8f4",
+      motif: "wave",
+      baseName: product.name,
+      suffix: "",
+    }
+  );
+}
+
+function BrandBackdrop({ theme }: { theme: ProductTheme }) {
+  if (theme.motif === "rings") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 800 600"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 w-full h-full select-none"
+      >
+        <defs>
+          <radialGradient id="bgGlowRings" cx="25%" cy="40%" r="65%">
+            <stop offset="0%" stopColor={theme.primary} stopOpacity="0.16" />
+            <stop offset="100%" stopColor={theme.tint} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#bgGlowRings)" />
+        <circle cx="150" cy="140" r="190" fill="none" stroke={theme.primary} strokeOpacity="0.16" strokeWidth="1.5" />
+        <circle cx="150" cy="140" r="145" fill="none" stroke={theme.secondary} strokeOpacity="0.18" strokeWidth="1.5" />
+        <circle cx="150" cy="140" r="100" fill="none" stroke={theme.primary} strokeOpacity="0.12" strokeWidth="1.5" />
+        <circle cx="720" cy="520" r="210" fill={theme.secondary} fillOpacity="0.09" />
+        <rect x="0" y="586" width="400" height="14" fill={theme.primary} fillOpacity="0.82" />
+        <rect x="400" y="586" width="400" height="14" fill={theme.secondary} fillOpacity="0.85" />
+      </svg>
+    );
+  }
+
+  if (theme.motif === "chevron") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 800 600"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 w-full h-full select-none"
+      >
+        <polygon points="0,0 280,0 0,250" fill={theme.primary} fillOpacity="0.09" />
+        <polygon points="800,0 800,260 560,0" fill={theme.secondary} fillOpacity="0.11" />
+        <polygon points="0,600 0,430 240,600" fill={theme.primary} fillOpacity="0.14" />
+        <polygon points="0,510 0,475 180,600 130,600" fill={theme.secondary} fillOpacity="0.65" />
+        <polygon points="800,600 500,600 800,400" fill={theme.primary} fillOpacity="0.08" />
+        <rect x="0" y="586" width="800" height="14" fill={theme.primary} fillOpacity="0.82" />
+        <rect x="520" y="586" width="280" height="14" fill={theme.secondary} fillOpacity="0.92" />
+      </svg>
+    );
+  }
+
+  if (theme.motif === "ribbon") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 800 600"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 w-full h-full select-none"
+      >
+        <path d="M0,0 L800,0 L800,64 C600,110 260,30 0,92 Z" fill={theme.primary} fillOpacity="0.11" />
+        <path d="M800,460 C680,470 590,520 500,600 L800,600 Z" fill={theme.secondary} fillOpacity="0.13" />
+        <path d="M0,525 C220,500 460,545 800,510 L800,600 L0,600 Z" fill={theme.primary} fillOpacity="0.06" />
+        <rect x="0" y="584" width="440" height="16" fill={theme.primary} fillOpacity="0.88" />
+        <rect x="440" y="584" width="360" height="16" fill={theme.secondary} fillOpacity="0.9" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 800 600"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-0 w-full h-full select-none"
+    >
+      <path d="M0,0 L340,0 C220,85 110,145 0,270 Z" fill={theme.primary} fillOpacity="0.10" />
+      <path d="M0,0 L240,0 C160,65 85,120 0,210 Z" fill={theme.secondary} fillOpacity="0.09" />
+      <path d="M800,600 L420,600 C540,515 670,455 800,320 Z" fill={theme.secondary} fillOpacity="0.09" />
+      <path d="M0,552 C220,512 520,598 800,522 L800,600 L0,600 Z" fill={theme.primary} fillOpacity="0.15" />
+      <path d="M0,574 C240,540 520,604 800,550 L800,600 L0,600 Z" fill={theme.secondary} fillOpacity="0.22" />
+      <path d="M0,584 C260,558 530,612 800,574 L800,600 L0,600 Z" fill={theme.primary} fillOpacity="0.86" />
+    </svg>
+  );
+}
+
+function BrandWordmark({
+  theme,
+  size = "lg",
+}: {
+  theme: ProductTheme;
+  size?: "xl" | "lg" | "md";
+}) {
+  const textClass =
+    size === "xl"
+      ? "text-4xl sm:text-5xl lg:text-6xl landscape:text-3xl sm:landscape:text-4xl"
+      : size === "lg"
+      ? "text-2xl sm:text-3xl lg:text-4xl landscape:text-xl sm:landscape:text-2xl"
+      : "text-2xl sm:text-3xl landscape:text-xl";
+  const badgeClass =
+    size === "xl"
+      ? "text-3xl sm:text-4xl lg:text-5xl landscape:text-2xl sm:landscape:text-3xl px-3.5 py-0.5 rounded-xl"
+      : size === "lg"
+      ? "text-xl sm:text-2xl lg:text-3xl landscape:text-lg sm:landscape:text-xl px-2.5 py-0.5 rounded-lg"
+      : "text-lg sm:text-2xl landscape:text-base px-2.5 py-0.5 rounded-lg";
+
+  return (
+    <span className="inline-flex items-baseline flex-wrap gap-1.5 font-display font-black tracking-tight leading-none">
+      <span className={textClass} style={{ color: theme.primary }}>
+        {theme.baseName}
+      </span>
+      {theme.suffix && (
+        <span
+          className={`${badgeClass} text-white shadow-sm italic font-extrabold tracking-tight`}
+          style={{ backgroundColor: theme.secondary }}
+        >
+          {theme.suffix}
+        </span>
+      )}
+    </span>
+  );
+}
+
 interface BookPageSurfaceProps {
   page: BookPage;
   qty: number;
@@ -70,56 +291,71 @@ const BookPageSurface = React.memo(function BookPageSurface({
   onRemove,
   onOpenCart,
 }: BookPageSurfaceProps) {
+  const theme = getProductTheme(page.product);
+
   if (page.kind === 0) {
     return (
-      <div className="w-full h-full overflow-y-auto grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 landscape:divide-x md:divide-x divide-stone-200/75 bg-[#fffefb]">
-        {/* Left Page: Product Packaging */}
-        <div className="flex items-center justify-center p-6 sm:p-10 landscape:p-4 bg-[#faf8f4]">
-          <div className="w-full max-w-[360px] landscape:max-w-[260px] sm:landscape:max-w-[330px] bg-[#f6f6f6] border border-stone-200/70 rounded-2xl p-4 sm:p-6 flex items-center justify-center h-64 sm:h-80 landscape:h-52 sm:landscape:h-64 md:h-88 overflow-hidden">
-            <div className="relative w-full h-full flex items-center justify-center">
-              <Image
-                src={page.product.image}
-                alt={page.product.name}
-                fill
-                unoptimized
-                priority
-                draggable={false}
-                className="object-contain select-none scale-115 sm:scale-120 pointer-events-none"
-              />
-            </div>
+      <div
+        className="w-full h-full relative overflow-hidden flex flex-col landscape:grid landscape:grid-cols-12 md:grid md:grid-cols-12"
+        style={{
+          background: `linear-gradient(135deg, #ffffff 0%, ${theme.tint} 100%)`,
+        }}
+      >
+        <BrandBackdrop theme={theme} />
+
+        {/* Big Full-Page Product Visual */}
+        <div className="relative z-10 flex-1 min-h-0 landscape:col-span-7 md:col-span-7 flex items-center justify-center p-4 sm:p-8 lg:p-10 landscape:p-4">
+          <div className="relative w-full h-full min-h-[260px] sm:min-h-[340px] landscape:min-h-0 flex items-center justify-center">
+            <Image
+              src={page.product.image}
+              alt={page.product.name}
+              fill
+              unoptimized
+              priority
+              draggable={false}
+              className="object-contain select-none pointer-events-none drop-shadow-[0_18px_28px_rgba(15,23,42,0.18)] scale-[1.06] sm:scale-[1.12] landscape:scale-[1.08]"
+            />
           </div>
         </div>
 
-        {/* Right Page: Product Name & Composition */}
-        <div className="flex flex-col justify-center p-6 sm:p-12 lg:pr-16 landscape:p-6 text-center landscape:text-left md:text-left">
-          <div className="space-y-3 sm:space-y-4">
+        {/* Highlighted Brand Name & Composition */}
+        <div className="relative z-10 shrink-0 landscape:col-span-5 md:col-span-5 flex flex-col justify-center px-6 pb-8 pt-2 sm:px-10 sm:pb-10 lg:pr-16 lg:pl-4 landscape:p-6 text-center landscape:text-left md:text-left">
+          <div className="space-y-2.5 sm:space-y-4">
             <div className="flex items-center justify-center landscape:justify-start md:justify-start gap-2">
-              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-emerald-900">
+              <span
+                className="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full text-white"
+                style={{ backgroundColor: theme.primary }}
+              >
                 {page.product.category}
               </span>
-              <span className="text-stone-300">·</span>
               <span
-                className={`text-[10px] sm:text-xs font-bold uppercase tracking-wider ${
+                className={`text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                   page.product.prescriptionType === "Rx"
-                    ? "text-red-700"
-                    : "text-emerald-800"
+                    ? "bg-red-50 border-red-200 text-red-700"
+                    : "bg-emerald-50 border-emerald-200 text-emerald-800"
                 }`}
               >
                 {page.product.prescriptionType}
               </span>
             </div>
 
-            <div className="h-px w-12 bg-emerald-800/30 mx-auto landscape:mx-0 md:mx-0" />
+            <div className="flex justify-center landscape:justify-start md:justify-start">
+              <h1 className="sr-only">{page.product.name}</h1>
+              <BrandWordmark theme={theme} size="xl" />
+            </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl landscape:text-2xl sm:landscape:text-3xl font-extrabold tracking-tight text-slate-950 leading-tight">
-              {page.product.name}
-            </h1>
+            <div
+              className="h-1 w-16 rounded-full mx-auto landscape:mx-0 md:mx-0"
+              style={{
+                background: `linear-gradient(90deg, ${theme.primary}, ${theme.secondary})`,
+              }}
+            />
 
-            <p className="text-base sm:text-lg landscape:text-sm font-semibold text-emerald-950 leading-snug">
+            <p className="text-base sm:text-xl landscape:text-sm sm:landscape:text-base font-bold text-slate-900 leading-snug">
               {page.product.compositionSummary}
             </p>
 
-            <p className="text-xs sm:text-sm text-slate-500 font-medium">
+            <p className="text-xs sm:text-sm text-slate-600 font-semibold">
               {page.product.dosageForm} Formulation
             </p>
           </div>
@@ -130,76 +366,113 @@ const BookPageSurface = React.memo(function BookPageSurface({
 
   if (page.kind === 1) {
     return (
-      <div className="w-full h-full overflow-y-auto grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 landscape:divide-x md:divide-x divide-stone-200/75 bg-[#fffefb] select-auto">
-        {/* Left Page: Identity & Clinical Overview */}
-        <div className="p-6 sm:p-10 lg:py-12 lg:pl-16 lg:pr-10 landscape:p-5 flex flex-col justify-center space-y-4 sm:space-y-5">
-          <div className="pb-3 border-b border-stone-200/80 space-y-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="font-display text-2xl sm:text-3xl landscape:text-xl font-extrabold text-slate-950">
-                {page.product.name}
-              </h2>
-              <span
-                className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
-                  page.product.prescriptionType === "Rx"
-                    ? "bg-red-50 text-red-700"
-                    : "bg-emerald-50 text-emerald-800"
-                }`}
-              >
-                {page.product.prescriptionType}
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm font-semibold text-emerald-900">
-              {page.product.composition}
-            </p>
-          </div>
+      <div
+        className="w-full h-full relative overflow-y-auto select-auto"
+        style={{
+          background: `linear-gradient(150deg, #ffffff 0%, ${theme.tint} 100%)`,
+        }}
+      >
+        <BrandBackdrop theme={theme} />
 
-          <div className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-400 block">
-              Therapeutic Focus
-            </span>
-            <p className="text-sm sm:text-base font-bold text-slate-900">
-              {page.product.therapeuticUse.focus}
-            </p>
-            <p className="text-xs sm:text-sm text-slate-600">
-              {page.product.therapeuticUse.primaryCondition}
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-400 block">
-              Clinical Overview
-            </span>
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              {page.product.shortDescription}
-            </p>
-          </div>
-        </div>
-
-        {/* Right Page: Indications & How It Works */}
-        <div className="p-6 sm:p-10 lg:py-12 lg:pl-10 lg:pr-16 landscape:p-5 flex flex-col justify-center space-y-5 bg-[#faf9f6]/70">
-          <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-400 block">
-              Indications
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {page.product.uses.map((use, idx) => (
+        <div className="relative z-10 w-full min-h-full grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 landscape:divide-x md:divide-x divide-stone-200/70">
+          {/* Left Page: Highlighted Brand Identity & Clinical Overview */}
+          <div className="p-6 sm:p-10 lg:py-12 lg:pl-16 lg:pr-10 landscape:p-5 flex flex-col justify-center space-y-4 sm:space-y-5">
+            <div
+              className="pb-3.5 border-b-2 space-y-2"
+              style={{ borderColor: `${theme.primary}33` }}
+            >
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="sr-only">{page.product.name}</h2>
+                <BrandWordmark theme={theme} size="lg" />
                 <span
-                  key={idx}
-                  className="inline-flex items-center text-xs sm:text-sm font-medium text-slate-800 bg-white border border-stone-200/90 rounded-lg px-3 py-1.5"
+                  className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${
+                    page.product.prescriptionType === "Rx"
+                      ? "bg-red-50 border-red-200 text-red-700"
+                      : "bg-emerald-50 border-emerald-200 text-emerald-800"
+                  }`}
                 >
-                  {use}
+                  {page.product.prescriptionType}
                 </span>
-              ))}
+              </div>
+              <p className="text-xs sm:text-sm font-bold text-slate-800">
+                {page.product.composition}
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-white/85 border border-stone-200/80 p-3.5 sm:p-4 shadow-2xs space-y-1">
+              <span
+                className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                style={{ color: theme.primary }}
+              >
+                Therapeutic Focus
+              </span>
+              <p className="text-sm sm:text-base font-extrabold text-slate-950">
+                {page.product.therapeuticUse.focus}
+              </p>
+              <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                {page.product.therapeuticUse.primaryCondition}
+              </p>
+            </div>
+
+            <div className="space-y-1">
+              <span
+                className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                style={{ color: theme.primary }}
+              >
+                Clinical Overview
+              </span>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                {page.product.shortDescription}
+              </p>
             </div>
           </div>
 
-          <div className="space-y-1.5 pt-2 border-t border-stone-200/70">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-400 block">
-              How It Works
-            </span>
-            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              {page.product.therapeuticUse.clinicalSummary}
-            </p>
+          {/* Right Page: Doctor-Clear Indications & How It Works */}
+          <div className="p-6 pb-10 sm:p-10 lg:py-12 lg:pl-10 lg:pr-16 landscape:p-5 flex flex-col justify-center space-y-5">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2">
+                <span
+                  className="inline-block w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: theme.secondary }}
+                />
+                <span
+                  className="text-xs font-black uppercase tracking-[0.16em]"
+                  style={{ color: theme.primary }}
+                >
+                  Indications
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {page.product.uses.map((use, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-2.5 bg-white/95 rounded-xl px-3.5 py-2.5 shadow-sm border border-stone-200/80 border-l-4"
+                    style={{ borderLeftColor: idx % 2 === 0 ? theme.primary : theme.secondary }}
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      style={{ backgroundColor: idx % 2 === 0 ? theme.primary : theme.secondary }}
+                    />
+                    <span className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                      {use}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-white/85 border border-stone-200/80 p-3.5 sm:p-4 shadow-2xs space-y-1.5">
+              <span
+                className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                style={{ color: theme.primary }}
+              >
+                How It Works
+              </span>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                {page.product.therapeuticUse.clinicalSummary}
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -207,91 +480,99 @@ const BookPageSurface = React.memo(function BookPageSurface({
   }
 
   return (
-    <div className="w-full h-full overflow-y-auto grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 landscape:divide-x md:divide-x divide-stone-200/75 bg-[#fffefb]">
-      {/* Left Page: Product Summary */}
-      <div className="p-6 sm:p-10 lg:p-12 landscape:p-5 flex flex-col items-center justify-center text-center space-y-4 bg-[#faf8f4]">
-        <div className="relative h-36 w-36 sm:h-48 sm:w-48 landscape:h-28 landscape:w-28 rounded-2xl bg-[#f6f6f6] border border-stone-200/80 p-3 flex items-center justify-center overflow-hidden">
-          <Image
-            src={page.product.image}
-            alt={page.product.name}
-            fill
-            unoptimized
-            priority
-            draggable={false}
-            className="object-contain p-2 select-none pointer-events-none"
-          />
-        </div>
-        <div className="space-y-1 max-w-xs">
-          <h2 className="font-display text-2xl sm:text-3xl landscape:text-xl font-extrabold text-slate-950">
-            {page.product.name}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium">
-            {page.product.compositionSummary}
-          </p>
-        </div>
-      </div>
+    <div
+      className="w-full h-full relative overflow-y-auto"
+      style={{
+        background: `linear-gradient(135deg, #ffffff 0%, ${theme.tint} 100%)`,
+      }}
+    >
+      <BrandBackdrop theme={theme} />
 
-      {/* Right Page: Order Controls */}
-      <div className="p-6 sm:p-10 lg:p-12 landscape:p-5 flex flex-col justify-center">
-        <div className="max-w-sm w-full mx-auto space-y-3.5">
-          {qty > 0 ? (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-xl bg-[#0d3b20] px-4 py-3 text-white">
+      <div className="relative z-10 w-full min-h-full grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 landscape:divide-x md:divide-x divide-stone-200/70">
+        {/* Left Page: Product Summary */}
+        <div className="p-6 sm:p-10 lg:p-12 landscape:p-5 flex flex-col items-center justify-center text-center space-y-4">
+          <div className="relative h-48 w-48 sm:h-64 sm:w-64 landscape:h-36 landscape:w-36 flex items-center justify-center">
+            <Image
+              src={page.product.image}
+              alt={page.product.name}
+              fill
+              unoptimized
+              priority
+              draggable={false}
+              className="object-contain select-none pointer-events-none drop-shadow-[0_14px_22px_rgba(15,23,42,0.16)] scale-105"
+            />
+          </div>
+          <div className="space-y-1.5 max-w-sm">
+            <h2 className="sr-only">{page.product.name}</h2>
+            <BrandWordmark theme={theme} size="md" />
+            <p className="text-xs sm:text-sm text-slate-700 font-semibold">
+              {page.product.compositionSummary}
+            </p>
+          </div>
+        </div>
+
+        {/* Right Page: Order Controls */}
+        <div className="p-6 pb-10 sm:p-10 lg:p-12 landscape:p-5 flex flex-col justify-center">
+          <div className="max-w-sm w-full mx-auto space-y-3.5 bg-white/85 border border-stone-200/80 rounded-2xl p-5 shadow-sm backdrop-blur-xs">
+            {qty > 0 ? (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between rounded-xl bg-[#0d3b20] px-4 py-3 text-white">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (qty === 1) onRemove(page.product.id);
+                      else onUpdateQty(page.product.id, qty - 1);
+                    }}
+                    className="h-8 w-8 rounded-lg bg-emerald-900 hover:bg-emerald-950 flex items-center justify-center transition-colors cursor-pointer"
+                    aria-label="Decrease quantity"
+                  >
+                    <Minus className="h-4 w-4" />
+                  </button>
+
+                  <span className="text-base font-extrabold tabular-nums">
+                    {qty} in order
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => onUpdateQty(page.product.id, qty + 1)}
+                    className="h-8 w-8 rounded-lg bg-emerald-900 hover:bg-emerald-950 flex items-center justify-center transition-colors cursor-pointer"
+                    aria-label="Increase quantity"
+                  >
+                    <Plus className="h-4 w-4" />
+                  </button>
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => {
-                    if (qty === 1) onRemove(page.product.id);
-                    else onUpdateQty(page.product.id, qty - 1);
-                  }}
-                  className="h-8 w-8 rounded-lg bg-emerald-900 hover:bg-emerald-950 flex items-center justify-center transition-colors cursor-pointer"
-                  aria-label="Decrease quantity"
+                  onClick={onOpenCart}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 py-3 px-4 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
                 >
-                  <Minus className="h-4 w-4" />
-                </button>
-
-                <span className="text-base font-extrabold tabular-nums">
-                  {qty} in order
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => onUpdateQty(page.product.id, qty + 1)}
-                  className="h-8 w-8 rounded-lg bg-emerald-900 hover:bg-emerald-950 flex items-center justify-center transition-colors cursor-pointer"
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="h-4 w-4" />
+                  <ShoppingCart className="h-4 w-4 text-[#0d3b20]" />
+                  <span>Open Order Cart ({totalItems})</span>
                 </button>
               </div>
-
+            ) : (
               <button
                 type="button"
-                onClick={onOpenCart}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 py-3 px-4 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+                onClick={() => onAdd(page.product)}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d3b20] hover:bg-[#082815] text-white py-3.5 px-5 text-sm font-bold transition-all cursor-pointer active:scale-98"
               >
-                <ShoppingCart className="h-4 w-4 text-[#0d3b20]" />
-                <span>Open Order Cart ({totalItems})</span>
+                <Plus className="h-4 w-4" />
+                <span>Add to Cart</span>
               </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onAdd(page.product)}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d3b20] hover:bg-[#082815] text-white py-3.5 px-5 text-sm font-bold transition-all cursor-pointer active:scale-98"
-            >
-              <Plus className="h-4 w-4" />
-              <span>Add to Cart</span>
-            </button>
-          )}
+            )}
 
-          <a
-            href={getWhatsAppLink(page.product)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 hover:border-stone-400 bg-white hover:bg-stone-50 text-slate-800 py-3 px-4 text-xs sm:text-sm font-bold transition-colors"
-          >
-            <MessageCircle className="h-4 w-4 text-emerald-700" />
-            <span>WhatsApp Enquiry</span>
-          </a>
+            <a
+              href={getWhatsAppLink(page.product)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 hover:border-stone-400 bg-white hover:bg-stone-50 text-slate-800 py-3 px-4 text-xs sm:text-sm font-bold transition-colors"
+            >
+              <MessageCircle className="h-4 w-4 text-emerald-700" />
+              <span>WhatsApp Enquiry</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
