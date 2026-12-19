@@ -374,84 +374,118 @@ const BookPageSurface = React.memo(function BookPageSurface({
       >
         <BrandBackdrop theme={theme} />
 
-        <div className="relative z-10 w-full min-h-full grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 landscape:divide-x md:divide-x divide-stone-200/70">
-          {/* Left Page: Highlighted Brand Identity & Clinical Overview */}
-          <div className="p-6 sm:p-10 lg:py-12 lg:pl-16 lg:pr-10 landscape:p-5 flex flex-col justify-center space-y-4 sm:space-y-5">
+        <div className="relative z-10 w-full min-h-full flex flex-col justify-center gap-5 sm:gap-6 px-5 py-6 pb-10 sm:px-9 sm:py-8 sm:pb-12 lg:grid lg:grid-cols-2 lg:gap-0 lg:p-0 landscape:grid landscape:grid-cols-2 landscape:gap-0 landscape:p-0 lg:divide-x landscape:divide-x divide-stone-200/70">
+          {/* Left Page / Top Band: Highlighted Brand Identity, Packshot (Portrait) & Overview */}
+          <div className="lg:py-12 lg:pl-16 lg:pr-10 landscape:p-5 flex flex-col justify-center space-y-4 sm:space-y-5">
             <div
-              className="pb-3.5 border-b-2 space-y-2"
+              className="pb-4 border-b-2 flex items-center justify-between gap-4"
               style={{ borderColor: `${theme.primary}33` }}
             >
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="sr-only">{page.product.name}</h2>
-                <BrandWordmark theme={theme} size="lg" />
-                <span
-                  className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${
-                    page.product.prescriptionType === "Rx"
-                      ? "bg-red-50 border-red-200 text-red-700"
-                      : "bg-emerald-50 border-emerald-200 text-emerald-800"
-                  }`}
-                >
-                  {page.product.prescriptionType}
-                </span>
+              <div className="space-y-2 min-w-0">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <h2 className="sr-only">{page.product.name}</h2>
+                  <BrandWordmark theme={theme} size="lg" />
+                  <span
+                    className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${
+                      page.product.prescriptionType === "Rx"
+                        ? "bg-red-50 border-red-200 text-red-700"
+                        : "bg-emerald-50 border-emerald-200 text-emerald-800"
+                    }`}
+                  >
+                    {page.product.prescriptionType}
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm font-bold text-slate-800">
+                  {page.product.composition}
+                </p>
               </div>
-              <p className="text-xs sm:text-sm font-bold text-slate-800">
-                {page.product.composition}
-              </p>
+
+              {/* Compact Packshot on Portrait Phone & Tablet for instant doctor visual recall */}
+              <div className="relative shrink-0 h-20 w-24 sm:h-28 sm:w-36 lg:hidden landscape:hidden flex items-center justify-center">
+                <Image
+                  src={page.product.image}
+                  alt={page.product.name}
+                  fill
+                  unoptimized
+                  priority
+                  draggable={false}
+                  className="object-contain select-none pointer-events-none drop-shadow-[0_10px_16px_rgba(15,23,42,0.16)]"
+                />
+              </div>
             </div>
 
-            <div className="rounded-xl bg-white/85 border border-stone-200/80 p-3.5 sm:p-4 shadow-2xs space-y-1">
-              <span
-                className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
-                style={{ color: theme.primary }}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 landscape:grid-cols-1 gap-3 sm:gap-4">
+              <div
+                className="rounded-xl bg-white/90 border border-stone-200/80 p-4 sm:p-5 shadow-xs space-y-1.5 border-t-2"
+                style={{ borderTopColor: theme.primary }}
               >
-                Therapeutic Focus
-              </span>
-              <p className="text-sm sm:text-base font-extrabold text-slate-950">
-                {page.product.therapeuticUse.focus}
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                {page.product.therapeuticUse.primaryCondition}
-              </p>
-            </div>
+                <span
+                  className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                  style={{ color: theme.primary }}
+                >
+                  Therapeutic Focus
+                </span>
+                <p className="text-sm sm:text-base font-extrabold text-slate-950">
+                  {page.product.therapeuticUse.focus}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                  {page.product.therapeuticUse.primaryCondition}
+                </p>
+              </div>
 
-            <div className="space-y-1">
-              <span
-                className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
-                style={{ color: theme.primary }}
+              <div
+                className="rounded-xl bg-white/90 border border-stone-200/80 p-4 sm:p-5 shadow-xs space-y-1.5 border-t-2"
+                style={{ borderTopColor: theme.secondary }}
               >
-                Clinical Overview
-              </span>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                {page.product.shortDescription}
-              </p>
+                <span
+                  className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                  style={{ color: theme.secondary }}
+                >
+                  Clinical Overview
+                </span>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  {page.product.shortDescription}
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Right Page: Doctor-Clear Indications & How It Works */}
-          <div className="p-6 pb-10 sm:p-10 lg:py-12 lg:pl-10 lg:pr-16 landscape:p-5 flex flex-col justify-center space-y-5">
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2">
+          {/* Right Page / Bottom Band: Doctor-Clear Indications & How It Works */}
+          <div className="lg:py-12 lg:pl-10 lg:pr-16 landscape:p-5 flex flex-col justify-center space-y-5">
+            <div
+              className="rounded-2xl border p-4 sm:p-5 space-y-3 bg-white/75 backdrop-blur-xs shadow-xs"
+              style={{ borderColor: `${theme.primary}28` }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="inline-block w-2.5 h-2.5 rounded-full"
+                    style={{ backgroundColor: theme.secondary }}
+                  />
+                  <span
+                    className="text-xs sm:text-sm font-black uppercase tracking-[0.16em]"
+                    style={{ color: theme.primary }}
+                  >
+                    Indications
+                  </span>
+                </div>
                 <span
-                  className="inline-block w-2.5 h-2.5 rounded-full"
-                  style={{ backgroundColor: theme.secondary }}
-                />
-                <span
-                  className="text-xs font-black uppercase tracking-[0.16em]"
-                  style={{ color: theme.primary }}
+                  className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-white"
+                  style={{ backgroundColor: theme.primary }}
                 >
-                  Indications
+                  {page.product.dosageForm}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                 {page.product.uses.map((use, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2.5 bg-white/95 rounded-xl px-3.5 py-2.5 shadow-sm border border-stone-200/80 border-l-4"
+                    className="flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-3 shadow-sm border border-stone-200/80 border-l-4"
                     style={{ borderLeftColor: idx % 2 === 0 ? theme.primary : theme.secondary }}
                   >
                     <span
-                      className="h-1.5 w-1.5 rounded-full shrink-0"
+                      className="h-2 w-2 rounded-full shrink-0"
                       style={{ backgroundColor: idx % 2 === 0 ? theme.primary : theme.secondary }}
                     />
                     <span className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
@@ -462,7 +496,7 @@ const BookPageSurface = React.memo(function BookPageSurface({
               </div>
             </div>
 
-            <div className="rounded-xl bg-white/85 border border-stone-200/80 p-3.5 sm:p-4 shadow-2xs space-y-1.5">
+            <div className="rounded-xl bg-white/90 border border-stone-200/80 p-4 sm:p-5 shadow-xs space-y-1.5">
               <span
                 className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
                 style={{ color: theme.primary }}
@@ -488,10 +522,10 @@ const BookPageSurface = React.memo(function BookPageSurface({
     >
       <BrandBackdrop theme={theme} />
 
-      <div className="relative z-10 w-full min-h-full grid grid-cols-1 landscape:grid-cols-2 md:grid-cols-2 landscape:divide-x md:divide-x divide-stone-200/70">
+      <div className="relative z-10 w-full min-h-full flex flex-col justify-center gap-6 px-5 py-6 pb-10 sm:px-10 sm:py-8 lg:grid lg:grid-cols-2 lg:gap-0 lg:p-0 landscape:grid landscape:grid-cols-2 landscape:gap-0 landscape:p-0 lg:divide-x landscape:divide-x divide-stone-200/70">
         {/* Left Page: Product Summary */}
-        <div className="p-6 sm:p-10 lg:p-12 landscape:p-5 flex flex-col items-center justify-center text-center space-y-4">
-          <div className="relative h-48 w-48 sm:h-64 sm:w-64 landscape:h-36 landscape:w-36 flex items-center justify-center">
+        <div className="lg:p-12 landscape:p-5 flex flex-col items-center justify-center text-center space-y-4">
+          <div className="relative h-52 w-52 sm:h-72 sm:w-72 landscape:h-36 landscape:w-36 flex items-center justify-center">
             <Image
               src={page.product.image}
               alt={page.product.name}
@@ -512,7 +546,7 @@ const BookPageSurface = React.memo(function BookPageSurface({
         </div>
 
         {/* Right Page: Order Controls */}
-        <div className="p-6 pb-10 sm:p-10 lg:p-12 landscape:p-5 flex flex-col justify-center">
+        <div className="lg:p-12 landscape:p-5 flex flex-col justify-center">
           <div className="max-w-sm w-full mx-auto space-y-3.5 bg-white/85 border border-stone-200/80 rounded-2xl p-5 shadow-sm backdrop-blur-xs">
             {qty > 0 ? (
               <div className="space-y-3">
