@@ -367,132 +367,134 @@ const BookPageSurface = React.memo(function BookPageSurface({
   if (page.kind === 1) {
     return (
       <div
-        className="w-full h-full relative overflow-y-auto select-auto"
+        className="w-full h-full relative overflow-hidden select-auto"
         style={{
           background: `linear-gradient(145deg, #ffffff 0%, ${theme.tint} 100%)`,
         }}
       >
         <BrandBackdrop theme={theme} />
 
-        <div className="relative z-10 w-full min-h-full flex flex-col justify-start px-6 py-7 pb-14 sm:px-10 sm:py-10 lg:px-16 lg:py-10 xl:px-20 max-w-6xl mx-auto">
-          {/* Editorial Catalog Header (Direct on Canvas, No Card Boxes) */}
-          <div
-            className="flex items-center justify-between gap-4 pb-5 sm:pb-6 border-b-[3px]"
-            style={{ borderColor: theme.primary }}
-          >
-            <div className="space-y-2 min-w-0">
-              <div className="flex items-center gap-3 flex-wrap">
-                <h2 className="sr-only">{page.product.name}</h2>
-                <BrandWordmark theme={theme} size="xl" />
-                <span
-                  className={`text-xs sm:text-sm font-black uppercase tracking-wider px-2.5 py-1 rounded-full border-2 ${
-                    page.product.prescriptionType === "Rx"
-                      ? "bg-red-50 border-red-300 text-red-700"
-                      : "bg-emerald-50 border-emerald-300 text-emerald-800"
-                  }`}
-                >
-                  {page.product.prescriptionType}
-                </span>
-                <span
-                  className="text-xs sm:text-sm font-black uppercase tracking-wider px-3 py-1 rounded-full text-white"
-                  style={{ backgroundColor: theme.primary }}
-                >
-                  {page.product.dosageForm}
-                </span>
-              </div>
-              <p className="text-base sm:text-xl lg:text-2xl xl:text-3xl font-extrabold text-slate-900 leading-snug">
-                {page.product.composition}
-              </p>
-            </div>
-
-            <div className="relative shrink-0 h-20 w-24 sm:h-28 sm:w-36 lg:h-32 lg:w-44 flex items-center justify-center">
-              <Image
-                src={page.product.image}
-                alt={page.product.name}
-                fill
-                unoptimized
-                priority
-                draggable={false}
-                className="object-contain select-none pointer-events-none drop-shadow-[0_12px_20px_rgba(15,23,42,0.18)]"
-              />
-            </div>
-          </div>
-
-          {/* Primary Hero Section: GIANT Numbered Indications (Print Visual-Aid Style) */}
-          <div className="pt-7 sm:pt-8 lg:pt-9">
-            <div className="flex items-center gap-3 mb-4 sm:mb-5">
-              <span
-                className="h-7 w-2 rounded-full shrink-0"
-                style={{ backgroundColor: theme.secondary }}
-              />
-              <h3
-                className="text-base sm:text-lg lg:text-2xl font-black uppercase tracking-[0.22em]"
-                style={{ color: theme.primary }}
-              >
-                Indications
-              </h3>
-            </div>
-
+        <div className="relative z-10 w-full h-full overflow-y-auto overflow-x-hidden">
+          <div className="w-full min-h-full flex flex-col justify-start px-5 py-6 pb-16 sm:px-10 sm:py-10 sm:pb-20 lg:px-16 lg:py-10 xl:px-20 max-w-6xl mx-auto">
+            {/* Editorial Catalog Header (Direct on Canvas, No Card Boxes) */}
             <div
-              className="divide-y-2 border-y-2"
-              style={{ borderColor: `${theme.primary}26` }}
-            >
-              {page.product.uses.map((use, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-baseline gap-4 sm:gap-6 py-4 sm:py-5 lg:py-6"
-                  style={{ borderColor: `${theme.primary}20` }}
-                >
-                  <span
-                    className="font-display font-black tabular-nums shrink-0 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl leading-none opacity-90"
-                    style={{ color: idx % 2 === 0 ? theme.primary : theme.secondary }}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-display text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extrabold text-slate-950 leading-tight">
-                    {use}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Editorial Clinical Details Below (Open Columns, Zero Box Clutter) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-10 pt-8 sm:pt-10">
-            <div
-              className="pl-5 border-l-4 space-y-2"
+              className="flex items-center justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b-[3px]"
               style={{ borderColor: theme.primary }}
             >
-              <span
-                className="text-xs sm:text-sm lg:text-base font-black uppercase tracking-[0.18em] block"
-                style={{ color: theme.primary }}
-              >
-                Therapeutic Focus
-              </span>
-              <p className="font-display text-xl sm:text-2xl lg:text-3xl font-black text-slate-950 leading-tight">
-                {page.product.therapeuticUse.focus}
-              </p>
-              <p className="text-base sm:text-lg lg:text-xl font-bold text-slate-700 leading-snug">
-                {page.product.therapeuticUse.primaryCondition}
-              </p>
-              <p className="text-base sm:text-lg lg:text-xl text-slate-800 leading-relaxed font-medium pt-1">
-                {page.product.shortDescription}
-              </p>
+              <div className="space-y-2 min-w-0 flex-1">
+                <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+                  <h2 className="sr-only">{page.product.name}</h2>
+                  <BrandWordmark theme={theme} size="xl" />
+                  <span
+                    className={`text-xs sm:text-sm font-black uppercase tracking-wider px-2.5 py-1 rounded-full border-2 ${
+                      page.product.prescriptionType === "Rx"
+                        ? "bg-red-50 border-red-300 text-red-700"
+                        : "bg-emerald-50 border-emerald-300 text-emerald-800"
+                    }`}
+                  >
+                    {page.product.prescriptionType}
+                  </span>
+                  <span
+                    className="text-xs sm:text-sm font-black uppercase tracking-wider px-3 py-1 rounded-full text-white"
+                    style={{ backgroundColor: theme.primary }}
+                  >
+                    {page.product.dosageForm}
+                  </span>
+                </div>
+                <p className="text-base sm:text-xl lg:text-2xl xl:text-3xl font-extrabold text-slate-900 leading-snug break-words">
+                  {page.product.composition}
+                </p>
+              </div>
+
+              <div className="relative shrink-0 h-16 w-20 sm:h-28 sm:w-36 lg:h-32 lg:w-44 flex items-center justify-center">
+                <Image
+                  src={page.product.image}
+                  alt={page.product.name}
+                  fill
+                  unoptimized
+                  priority
+                  draggable={false}
+                  className="object-contain select-none pointer-events-none drop-shadow-[0_12px_20px_rgba(15,23,42,0.18)]"
+                />
+              </div>
             </div>
 
-            <div
-              className="pl-5 border-l-4 space-y-2"
-              style={{ borderColor: theme.secondary }}
-            >
-              <span
-                className="text-xs sm:text-sm lg:text-base font-black uppercase tracking-[0.18em] block"
-                style={{ color: theme.secondary }}
+            {/* Primary Hero Section: GIANT Numbered Indications (Print Visual-Aid Style) */}
+            <div className="pt-6 sm:pt-8 lg:pt-9">
+              <div className="flex items-center gap-3 mb-4 sm:mb-5">
+                <span
+                  className="h-7 w-2 rounded-full shrink-0"
+                  style={{ backgroundColor: theme.secondary }}
+                />
+                <h3
+                  className="text-base sm:text-lg lg:text-2xl font-black uppercase tracking-[0.22em]"
+                  style={{ color: theme.primary }}
+                >
+                  Indications
+                </h3>
+              </div>
+
+              <div
+                className="divide-y-2 border-y-2"
+                style={{ borderColor: `${theme.primary}26` }}
               >
-                How It Works
-              </span>
-              <p className="text-base sm:text-lg lg:text-xl xl:text-2xl text-slate-900 leading-relaxed font-semibold">
-                {page.product.therapeuticUse.clinicalSummary}
-              </p>
+                {page.product.uses.map((use, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-baseline gap-3.5 sm:gap-6 py-4 sm:py-5 lg:py-6"
+                    style={{ borderColor: `${theme.primary}20` }}
+                  >
+                    <span
+                      className="font-display font-black tabular-nums shrink-0 text-xl sm:text-3xl lg:text-4xl xl:text-5xl leading-none opacity-90"
+                      style={{ color: idx % 2 === 0 ? theme.primary : theme.secondary }}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-display text-lg sm:text-2xl lg:text-3xl xl:text-4xl font-extrabold text-slate-950 leading-tight break-words min-w-0 flex-1">
+                      {use}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Editorial Clinical Details Below (Open Columns, Zero Box Clutter) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-10 pt-8 sm:pt-10">
+              <div
+                className="pl-4 sm:pl-5 border-l-4 space-y-2 min-w-0"
+                style={{ borderColor: theme.primary }}
+              >
+                <span
+                  className="text-xs sm:text-sm lg:text-base font-black uppercase tracking-[0.18em] block"
+                  style={{ color: theme.primary }}
+                >
+                  Therapeutic Focus
+                </span>
+                <p className="font-display text-xl sm:text-2xl lg:text-3xl font-black text-slate-950 leading-tight break-words">
+                  {page.product.therapeuticUse.focus}
+                </p>
+                <p className="text-base sm:text-lg lg:text-xl font-bold text-slate-700 leading-snug break-words">
+                  {page.product.therapeuticUse.primaryCondition}
+                </p>
+                <p className="text-base sm:text-lg lg:text-xl text-slate-800 leading-relaxed font-medium pt-1 break-words">
+                  {page.product.shortDescription}
+                </p>
+              </div>
+
+              <div
+                className="pl-4 sm:pl-5 border-l-4 space-y-2 min-w-0"
+                style={{ borderColor: theme.secondary }}
+              >
+                <span
+                  className="text-xs sm:text-sm lg:text-base font-black uppercase tracking-[0.18em] block"
+                  style={{ color: theme.secondary }}
+                >
+                  How It Works
+                </span>
+                <p className="text-base sm:text-lg lg:text-xl xl:text-2xl text-slate-900 leading-relaxed font-semibold break-words">
+                  {page.product.therapeuticUse.clinicalSummary}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -502,14 +504,15 @@ const BookPageSurface = React.memo(function BookPageSurface({
 
   return (
     <div
-      className="w-full h-full relative overflow-y-auto"
+      className="w-full h-full relative overflow-hidden"
       style={{
         background: `linear-gradient(135deg, #ffffff 0%, ${theme.tint} 100%)`,
       }}
     >
       <BrandBackdrop theme={theme} />
 
-      <div className="relative z-10 w-full min-h-full flex flex-col justify-center gap-6 px-5 py-6 pb-10 sm:px-10 sm:py-8 lg:grid lg:grid-cols-2 lg:gap-0 lg:p-0 landscape:grid landscape:grid-cols-2 landscape:gap-0 landscape:p-0 lg:divide-x landscape:divide-x divide-stone-200/70">
+      <div className="relative z-10 w-full h-full overflow-y-auto overflow-x-hidden">
+      <div className="w-full min-h-full flex flex-col justify-center gap-6 px-5 py-6 pb-16 sm:px-10 sm:py-8 sm:pb-20 lg:grid lg:grid-cols-2 lg:gap-0 lg:p-0 landscape:grid landscape:grid-cols-2 landscape:gap-0 landscape:p-0 lg:divide-x landscape:divide-x divide-stone-200/70">
         {/* Left Page: Product Summary */}
         <div className="lg:p-12 landscape:p-5 flex flex-col items-center justify-center text-center space-y-4">
           <div className="relative h-52 w-52 sm:h-72 sm:w-72 landscape:h-36 landscape:w-36 flex items-center justify-center">
@@ -595,6 +598,7 @@ const BookPageSurface = React.memo(function BookPageSurface({
             </a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
