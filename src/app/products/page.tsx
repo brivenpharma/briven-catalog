@@ -244,16 +244,16 @@ function BrandWordmark({
 }) {
   const textClass =
     size === "xl"
-      ? "text-4xl sm:text-5xl lg:text-6xl landscape:text-3xl sm:landscape:text-4xl"
+      ? "text-4xl sm:text-5xl lg:text-6xl xl:text-7xl landscape:text-4xl sm:landscape:text-5xl"
       : size === "lg"
-      ? "text-2xl sm:text-3xl lg:text-4xl landscape:text-xl sm:landscape:text-2xl"
-      : "text-2xl sm:text-3xl landscape:text-xl";
+      ? "text-3xl sm:text-4xl lg:text-5xl xl:text-6xl landscape:text-3xl sm:landscape:text-4xl"
+      : "text-2xl sm:text-3xl lg:text-4xl landscape:text-2xl";
   const badgeClass =
     size === "xl"
-      ? "text-3xl sm:text-4xl lg:text-5xl landscape:text-2xl sm:landscape:text-3xl px-3.5 py-0.5 rounded-xl"
+      ? "text-3xl sm:text-4xl lg:text-5xl xl:text-6xl landscape:text-3xl sm:landscape:text-4xl px-4 py-1 rounded-xl"
       : size === "lg"
-      ? "text-xl sm:text-2xl lg:text-3xl landscape:text-lg sm:landscape:text-xl px-2.5 py-0.5 rounded-lg"
-      : "text-lg sm:text-2xl landscape:text-base px-2.5 py-0.5 rounded-lg";
+      ? "text-2xl sm:text-3xl lg:text-4xl xl:text-5xl landscape:text-2xl sm:landscape:text-3xl px-3.5 py-0.5 rounded-xl"
+      : "text-xl sm:text-2xl lg:text-3xl landscape:text-xl px-3 py-0.5 rounded-lg";
 
   return (
     <span className="inline-flex items-baseline flex-wrap gap-1.5 font-display font-black tracking-tight leading-none">
@@ -351,11 +351,11 @@ const BookPageSurface = React.memo(function BookPageSurface({
               }}
             />
 
-            <p className="text-base sm:text-xl landscape:text-sm sm:landscape:text-base font-bold text-slate-900 leading-snug">
+            <p className="text-lg sm:text-2xl lg:text-3xl landscape:text-lg sm:landscape:text-xl font-extrabold text-slate-900 leading-snug">
               {page.product.compositionSummary}
             </p>
 
-            <p className="text-xs sm:text-sm text-slate-600 font-semibold">
+            <p className="text-sm sm:text-base lg:text-xl text-slate-600 font-bold">
               {page.product.dosageForm} Formulation
             </p>
           </div>
@@ -395,7 +395,7 @@ const BookPageSurface = React.memo(function BookPageSurface({
                     {page.product.prescriptionType}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm font-bold text-slate-800">
+                <p className="text-sm sm:text-base lg:text-xl xl:text-2xl font-bold text-slate-800 leading-snug">
                   {page.product.composition}
                 </p>
               </div>
@@ -414,36 +414,36 @@ const BookPageSurface = React.memo(function BookPageSurface({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 landscape:grid-cols-1 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 landscape:grid-cols-1 gap-3 sm:gap-4 lg:gap-5">
               <div
-                className="rounded-xl bg-white/90 border border-stone-200/80 p-4 sm:p-5 shadow-xs space-y-1.5 border-t-2"
+                className="rounded-2xl bg-white/92 border border-stone-200/80 p-4 sm:p-5 lg:p-6 shadow-xs space-y-2 border-t-4"
                 style={{ borderTopColor: theme.primary }}
               >
                 <span
-                  className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                  className="text-xs sm:text-sm lg:text-base font-black uppercase tracking-[0.14em] block"
                   style={{ color: theme.primary }}
                 >
                   Therapeutic Focus
                 </span>
-                <p className="text-sm sm:text-base font-extrabold text-slate-950">
+                <p className="text-base sm:text-lg lg:text-2xl xl:text-3xl font-black text-slate-950 leading-tight">
                   {page.product.therapeuticUse.focus}
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-slate-700 font-semibold leading-snug">
                   {page.product.therapeuticUse.primaryCondition}
                 </p>
               </div>
 
               <div
-                className="rounded-xl bg-white/90 border border-stone-200/80 p-4 sm:p-5 shadow-xs space-y-1.5 border-t-2"
+                className="rounded-2xl bg-white/92 border border-stone-200/80 p-4 sm:p-5 lg:p-6 shadow-xs space-y-2 border-t-4"
                 style={{ borderTopColor: theme.secondary }}
               >
                 <span
-                  className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                  className="text-xs sm:text-sm lg:text-base font-black uppercase tracking-[0.14em] block"
                   style={{ color: theme.secondary }}
                 >
                   Clinical Overview
                 </span>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-slate-800 leading-relaxed font-semibold">
                   {page.product.shortDescription}
                 </p>
               </div>
@@ -451,44 +451,44 @@ const BookPageSurface = React.memo(function BookPageSurface({
           </div>
 
           {/* Right Page / Bottom Band: Doctor-Clear Indications & How It Works */}
-          <div className="lg:py-12 lg:pl-10 lg:pr-16 landscape:p-5 flex flex-col justify-center space-y-5">
+          <div className="lg:py-10 lg:pl-10 lg:pr-14 landscape:p-6 flex flex-col justify-center space-y-4 lg:space-y-6">
             <div
-              className="rounded-2xl border p-4 sm:p-5 space-y-3 bg-white/75 backdrop-blur-xs shadow-xs"
-              style={{ borderColor: `${theme.primary}28` }}
+              className="rounded-2xl border-2 p-4 sm:p-5 lg:p-6 space-y-3.5 lg:space-y-4 bg-white/85 backdrop-blur-xs shadow-sm"
+              style={{ borderColor: `${theme.primary}38` }}
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <span
-                    className="inline-block w-2.5 h-2.5 rounded-full"
+                    className="inline-block w-3 h-3 lg:w-3.5 lg:h-3.5 rounded-full"
                     style={{ backgroundColor: theme.secondary }}
                   />
                   <span
-                    className="text-xs sm:text-sm font-black uppercase tracking-[0.16em]"
+                    className="text-sm sm:text-base lg:text-xl xl:text-2xl font-black uppercase tracking-[0.14em]"
                     style={{ color: theme.primary }}
                   >
                     Indications
                   </span>
                 </div>
                 <span
-                  className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-white"
+                  className="text-xs lg:text-sm font-extrabold uppercase tracking-wider px-3 py-1 rounded-full text-white"
                   style={{ backgroundColor: theme.primary }}
                 >
                   {page.product.dosageForm}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-3.5">
                 {page.product.uses.map((use, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2.5 bg-white rounded-xl px-3.5 py-3 shadow-sm border border-stone-200/80 border-l-4"
+                    className="flex items-center gap-3.5 bg-white rounded-xl px-4 py-3 lg:px-5 lg:py-4 shadow-sm border border-stone-200/90 border-l-[6px]"
                     style={{ borderLeftColor: idx % 2 === 0 ? theme.primary : theme.secondary }}
                   >
                     <span
-                      className="h-2 w-2 rounded-full shrink-0"
+                      className="h-2.5 w-2.5 lg:h-3 lg:w-3 rounded-full shrink-0"
                       style={{ backgroundColor: idx % 2 === 0 ? theme.primary : theme.secondary }}
                     />
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                    <span className="text-sm sm:text-base lg:text-xl xl:text-2xl font-extrabold text-slate-950 leading-snug">
                       {use}
                     </span>
                   </div>
@@ -496,14 +496,14 @@ const BookPageSurface = React.memo(function BookPageSurface({
               </div>
             </div>
 
-            <div className="rounded-xl bg-white/90 border border-stone-200/80 p-4 sm:p-5 shadow-xs space-y-1.5">
+            <div className="rounded-2xl bg-white/92 border border-stone-200/80 p-4 sm:p-5 lg:p-6 shadow-xs space-y-2">
               <span
-                className="text-[10px] font-extrabold uppercase tracking-[0.16em] block"
+                className="text-xs sm:text-sm lg:text-base font-black uppercase tracking-[0.14em] block"
                 style={{ color: theme.primary }}
               >
                 How It Works
               </span>
-              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-slate-800 leading-relaxed font-semibold">
                 {page.product.therapeuticUse.clinicalSummary}
               </p>
             </div>
@@ -539,7 +539,7 @@ const BookPageSurface = React.memo(function BookPageSurface({
           <div className="space-y-1.5 max-w-sm">
             <h2 className="sr-only">{page.product.name}</h2>
             <BrandWordmark theme={theme} size="md" />
-            <p className="text-xs sm:text-sm text-slate-700 font-semibold">
+            <p className="text-sm sm:text-base lg:text-lg text-slate-700 font-bold">
               {page.product.compositionSummary}
             </p>
           </div>
